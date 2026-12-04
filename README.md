@@ -1,4 +1,4 @@
-# OFFLINE-SYNAPTECH-NEURAL-KORTEX
+# OFFLINE-KI-SYNAPTECH-NEURAL-KORTEX
 Ki Neurales Gedächtnis mit realen Sensoren 
 <img width="1789" height="927" alt="Screenshot 2026-12-04 011742" src="https://github.com/user-attachments/assets/ddfe2341-7cb0-4aec-a445-65ce43d7b96e" />
 <img width="1789" height="916" alt="Screenshot 2026-12-04 020524" src="https://github.com/user-attachments/assets/fdec605f-e43d-4985-b785-e7e2c20c7334" />
