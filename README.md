@@ -38,6 +38,7 @@ ollama pull huihui_ai/qwen3-abliterated:14b
 ollama pull bge-m3
 cp .env.example .env              # konfigurieren (Pfade, Modelle, Token!)
 uvicorn main:app --host 127.0.0.1 --port 8000
+```
 <img width="1789" height="916" alt="Screenshot 2026-12-04 020524" src="https://github.com/user-attachments/assets/fdec605f-e43d-4985-b785-e7e2c20c7334" />
 <img width="1793" height="911" alt="Screenshot 2026-12-04 020623" src="https://github.com/user-attachments/assets/5577dddf-1320-41b1-9c0a-18426da42496" />
 <img width="1496" height="915" alt="Screenshot 2026-12-04 020816" src="https://github.com/user-attachments/assets/4eb79d6b-3660-43ed-bca7-df477281ec9a" />
