@@ -1,43 +1,59 @@
 # OFFLINE-KI-NEURAL-KORTEX
 Offline Ki Neurales Gedächtnis mit realen Sensoren 
 <img width="1789" height="927" alt="Screenshot 2026-12-04 011742" src="https://github.com/user-attachments/assets/ddfe2341-7cb0-4aec-a445-65ce43d7b96e" />
-# Autonomes digitales Wesen mit Gedächtnis, Sinnen & Persönlichkeit
+# Sophie – Autonomous Neural Memory Core
 
-KI-NEURAL-KORTEX ist ein lokal laufender KI-Begleiter (Ollama), der über Kamera und
-Mikrofon seine Umgebung wahrnimmt, ein dauerhaft wachsendes Gedächtnis
-aufbaut, einen eigenen „Körperzustand" und Stimmungen entwickelt und
-sich selbstständig verhält – auch, wenn niemand hinschaut.
+**Sophie** ist ein lokal laufendes, sprach- und kamerafähiges KI-Begleitwesen.
+Sie spricht, hört, sieht und führt ein wachsendes Gedächtnis – ohne Cloud-Zwang,
+gesteuert über einen modularen FastAPI-Core und ein lokales LLM (Ollama).
 
-## Architektur (10 Module)
+## Was Sophie ist
 
-| Modul | Funktion |
-|---|---|
-| `main.py` | FastAPI-Server, REST/WebSocket-API, Chat-Endpunkte, Sicherheits-Layer (Host-Allowlist, Write-Token) |
-| `config.py` | Zentrale Konfiguration (.env), Persona, Zeitzonen-Logik, zentraler Ollama-Wrapper mit Latenz-Hook |
-| `memory_core.py` | SQLite-Gedächtnis: Lebensereignisse, FTS5-Volltextsuche, Vektor-Embeddings (bge-m3), Neuronen-/Synapsen-Graph (Hebb'sche Verstärkung + Zerfall), Identitäts-Merge, Changelog, automatische Backups |
-| `sophie_mind.py` | Dialog-Gehirn: Prompt-Bau, Emotionsmodell, Selbstreflexion, Weltwissen, offene Fragen, Agenda, Think-Tag-Bereinigung |
-| `cognitive_workspace.py` | Global-Workspace-Theorie: Aufmerksamkeit, Prädiktive Kodierung (Prediction Error), Metakognition, Agentizität, Specialist-Prozessoren |
-| `autonomous_life.py` | Eigenleben: Körperticks (Wachheit/Puls), Langeweile/Präsenz, Offline-Bewusstsein, Traum-Zyklen (Erinnerungs-Clustering + Hypothesen), Wissens-Ingest, Tageszusammenfassungen |
-| `body_learning.py` | Verstärkungslernen (2-Schicht-MLP, PPO-artig): Verhalten wird über Belohnungen aus Dialogen gelernt und moduliert |
-| `vision.py` | Kamera: YOLO/YOLO-World Objekterkennung, Gesichtserkennung/-enrollment, VLM-Szenenbeschreibung (gemma3), räumliche Relationen, Eco-Modus |
-| `stt_audio.py` | Spracheingabe: VAD, Whisper, Hotword-Erkennung, Halluzinationsfilter, Sprechererkennung anhand Stimme + Prosodie-Analyse |
-| `tts_avatar.py` | Sprachausgabe (Piper) + 3D-Avatar: Mimik-Tags, Viseme aus Audio, Emotions-Steuerung, GLB-Morph-Targets, WebSocket-Push |
+Kein klassischer Chatbot, sondern ein **autonomer Kern** mit:
 
-## Kernfeatures
-- 🧠 **Langzeitgedächtnis** mit semantischer Vektorsuche + Volltextsuche
-- 🌱 **Selbstlernen**: Wesenszüge, Stimmungen und Verhaltensregeln entstehen aus Erfahrung
-- 🎨 **Eigenleben**: träumt, stellt Fragen, vermisst Menschen, kennt Offline-Zeiten
-- 👁️ **Sinne**: Kamera (Open-Vocabulary), Mikrofon, „Körpergefühl"
-- 🔒 **Lokal & privat**: alles on-device, sensible Daten werden vor Speicherung gefiltert
-- 🖥️ **Web-UI** mit Live-Kamera, Neural-Graph, Gedächtnis-Browser, Avatar
+- **Dialog** – Stimme (STT/TTS) und Text, Hotword und Antwortfenster
+- **Wahrnehmung** – Kamera (Gesicht, Erscheinung, Objekte), Raumton/Musik
+- **Gedächtnis** – SQLite-Lebensprotokoll, Attribute, Beliefs, FTS-Suche
+- **Neuronengraph** – Hebb’sche Synapsen, Traumzyklus, Kortex-Visualisierung
+- **Selbstmodell** – Traits, Stilregeln, Changelog mit Gut/Schlecht-Feedback
+- **Kognition** – Workspace nach GWT/AST/HOT/PP (Arbeitsraum, Aufmerksamkeit, Vorhersage)
+- **Körper-KI** – simulierte Interozeption + kleines Policy-Netz mit echtem Reward-Lernen
 
-## Schnellstart
+## Architektur (Module)
+
+| Modul | Rolle |
+|--------|--------|
+| `main.py` | FastAPI, WebSocket, API, Lebenszyklus |
+| `sophie_mind.py` | Prompt-Bau, Absorb, Neugier, Dialog-Logik |
+| `memory_core.py` | SQLite, Neuronen, FTS, Aliase, Traits |
+| `stt_audio.py` | Whisper, Stimmen-ID, Ambient-Filter |
+| `tts_avatar.py` | Sprache + Avatar-Mimik |
+| `vision.py` | YOLO / VLM, Erscheinung, Face-ID |
+| `autonomous_life.py` | Traum, Wake, spontane Fragen, Körper-Tick |
+| `cognitive_workspace.py` | Globaler Arbeitsraum & Attention |
+| `body_learning.py` | Policy-Netz, Reward, Verhaltensmodulation |
+| `index.html` | Dashboard, Kortex, Changelog, Innenleben |
+
+## Prinzipien
+
+- **Lokal first** – Daten bleiben auf dem Rechner (`ai_brain_memory.db`)
+- **Lernen statt Hardcode** – Stil und Persönlichkeit über Traits, Regeln, Feedback
+- **Fakt vor Befinden** – inhaltliche Nachfrage vor generischen Mood-Fragen
+- **Identität** – `face_*` / `voice_*` können zu echten Namen gemerged werden
+- **Sicherheit** – Bindung an localhost, optionale Write-Tokens für destruktive APIs
+
+## Voraussetzungen (kurz)
+
+- Python 3.12+, CUDA optional (Whisper/Vision)
+- [Ollama](https://ollama.com) mit Chat- und Embed-Modell
+- Abhängigkeiten siehe `requirements.txt` (u. a. FastAPI, faster-whisper, ultralytics, …)
+
+## Start
+
 ```bash
-pip install -r requirements.txt   # numpy, fastapi, uvicorn, opencv, ultralytics, ollama, faster-whisper, sounddevice, soundfile, piper-tts …
-ollama pull huihui_ai/qwen3-abliterated:14b
-ollama pull bge-m3
-cp .env.example .env              # konfigurieren (Pfade, Modelle, Token!)
-uvicorn main:app --host 127.0.0.1 --port 8000
+# .env setzen (Modelle, Pfade, BRAIN_API_WRITE_TOKEN, …)
+python main.py
+# → http://127.0.0.1:8000
 ```
 <img width="1789" height="916" alt="Screenshot 2026-12-04 020524" src="https://github.com/user-attachments/assets/fdec605f-e43d-4985-b785-e7e2c20c7334" />
 <img width="1793" height="911" alt="Screenshot 2026-12-04 020623" src="https://github.com/user-attachments/assets/5577dddf-1320-41b1-9c0a-18426da42496" />
