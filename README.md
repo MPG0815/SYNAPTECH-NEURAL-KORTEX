@@ -1,5 +1,8 @@
 # OFFLINE-KI-NEURAL-KORTEX
 Offline Ki Neurales Gedächtnis mit realen Sensoren 
+Lizenz / Status
+Persönliches Forschungs- und Begleitprojekt: emergente Persona, verkörperte Kognition
+und langfristiges Gedächtnis auf dem eigenen PC. Erweiterung für humanoiden. 
 <img width="1789" height="927" alt="Screenshot 2026-12-04 011742" src="https://github.com/user-attachments/assets/ddfe2341-7cb0-4aec-a445-65ce43d7b96e" />
 # Sophie – Autonomous Neural Memory Core
 
